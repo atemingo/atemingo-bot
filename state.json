@@ -2,7 +2,7 @@
   "codes": {},
   "meta": {
     "version": "2.3.4",
-    "checkedAt": 1796127080246,
+    "checkedAt": 1796310261274,
     "users": {
       "1503862959074709518": {
         "mod": {
@@ -102,6 +102,7 @@
         "grantedId": "ok",
         "grantedAt": 1795703833596
       }
-    ]
+    ],
+    "androidVersion": "0.1.8"
   }
 }
