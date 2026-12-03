@@ -1,7 +1,7 @@
 'use strict';
 
 const { Events, MessageFlags, EmbedBuilder, ActivityType } = require('discord.js');
-const { GOLD, fetchVersion, releaseEmbed, downloadRow, statusEmbed } = require('./ui');
+const { GOLD, fetchVersion, releaseEmbed, downloadRow, androidReleaseEmbed, androidDownloadRow, statusEmbed } = require('./ui');
 const { t, resolveLang } = require('./i18n');
 const stats = require('./stats');
 const moderation = require('./moderation');
@@ -100,45 +100,74 @@ function startWatcher(client, config, store) {
     busy = true;
     try {
       const version = await fetchVersion(config);
-      if (!version?.version) return;
+      if (!version) return;
       const meta = store.meta();
-      if (meta.version === version.version) return;
-      const firstRun = !meta.version;
       const targets = [
         { kind: 'update', channelId: config.channels?.update },
         { kind: 'version', channelId: config.channels?.version },
       ].filter((target) => target.channelId);
-      if (!firstRun && targets.length) {
-        // Duyuru tüm topluluğa gider: dil ayarından bağımsız olarak İngilizce.
-        const lang = 'en';
-        const updatePayload = {
-          content: t(lang, 'surum.announce'),
-          embeds: [releaseEmbed(version, config, t(lang, 'surum.new', { version: version.version }), lang)],
-          components: [downloadRow(config, version)],
-        };
+
+      // 1) PC sürüm duyurusu
+      if (version.version && meta.version !== version.version) {
+        const firstRun = !meta.version;
         let posted = true;
-        for (const target of targets) {
-          const channel = await client.channels.fetch(target.channelId).catch(() => null);
-          if (!channel?.isTextBased()) {
-            console.error(`[watcher] ${target.kind} kanali bulunamadi: ${target.channelId}`);
-            posted = false;
-            continue;
-          }
-          if (target.kind === 'version') {
-            if (!(await post(channel, { content: `New Version! ${version.version} @here` }, 'version'))) posted = false;
-          } else if (!(await post(channel, updatePayload, 'update'))) {
-            posted = false;
+        if (!firstRun && targets.length) {
+          const lang = 'en';
+          const updatePayload = {
+            content: t(lang, 'surum.announce'),
+            embeds: [releaseEmbed(version, config, t(lang, 'surum.new', { version: version.version }), lang)],
+            components: [downloadRow(config, version)],
+          };
+          for (const target of targets) {
+            const channel = await client.channels.fetch(target.channelId).catch(() => null);
+            if (!channel?.isTextBased()) {
+              console.error(`[watcher] ${target.kind} kanali bulunamadi: ${target.channelId}`);
+              posted = false;
+              continue;
+            }
+            if (target.kind === 'version') {
+              if (!(await post(channel, { content: `New Version! ${version.version} @here` }, 'version'))) posted = false;
+            } else if (!(await post(channel, updatePayload, 'update'))) {
+              posted = false;
+            }
           }
         }
-        // Duyurular gitmeden sürüm işaretlenmez; sonraki turda yeniden denenir.
-        if (!posted) {
+        if (posted) {
+          meta.version = version.version;
+          meta.checkedAt = Date.now();
           store.save();
-          return;
         }
       }
-      meta.version = version.version;
-      meta.checkedAt = Date.now();
-      store.save();
+
+      // 2) Android (Mobil) sürüm duyurusu
+      if (version.android_version && meta.androidVersion !== version.android_version) {
+        const firstAndroidRun = !meta.androidVersion;
+        let postedAndroid = true;
+        if (!firstAndroidRun && targets.length) {
+          const androidPayload = {
+            content: '@here New Android Mobile update is live!',
+            embeds: [androidReleaseEmbed(version, config)],
+            components: [androidDownloadRow(config, version)],
+          };
+          for (const target of targets) {
+            const channel = await client.channels.fetch(target.channelId).catch(() => null);
+            if (!channel?.isTextBased()) {
+              postedAndroid = false;
+              continue;
+            }
+            if (target.kind === 'version') {
+              if (!(await post(channel, { content: `New Android Version! v${version.android_version} @here` }, 'android-version'))) postedAndroid = false;
+            } else if (!(await post(channel, androidPayload, 'android-update'))) {
+              postedAndroid = false;
+            }
+          }
+        }
+        if (postedAndroid) {
+          meta.androidVersion = version.android_version;
+          meta.checkedAt = Date.now();
+          store.save();
+        }
+      }
     } catch (error) {
       console.error('[watcher] hata:', error.message);
     } finally {

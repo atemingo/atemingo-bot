@@ -7,7 +7,8 @@ const GOLD = 0xd4af37;
 
 async function fetchVersion(config) {
   try {
-    const res = await fetch(config.links.version, { signal: AbortSignal.timeout(8000) });
+    const sep = config.links.version.includes('?') ? '&' : '?';
+    const res = await fetch(`${config.links.version}${sep}t=${Date.now()}`, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) return null;
     const json = await res.json();
     return json && typeof json === 'object' ? json : null;
@@ -61,4 +62,26 @@ function statusEmbed(data, config, lang = 'tr') {
   return embed;
 }
 
-module.exports = { GOLD, fetchVersion, downloadRow, releaseEmbed, statusEmbed };
+function androidDownloadRow(config, version) {
+  const buttons = [
+    new ButtonBuilder().setLabel('Android (.apk)').setStyle(ButtonStyle.Link).setURL(version?.android_url || config.links.android || config.links.site),
+    new ButtonBuilder().setLabel('Site').setStyle(ButtonStyle.Link).setURL(config.links.site),
+    new ButtonBuilder().setLabel('Discord').setStyle(ButtonStyle.Link).setURL(config.links.discord),
+  ];
+  return new ActionRowBuilder().addComponents(...buttons);
+}
+
+function androidReleaseEmbed(version, config) {
+  const embed = new EmbedBuilder()
+    .setColor(0x34d399)
+    .setTitle(`Atemingo Launcher Android v${version.android_version}`)
+    .setURL(version.android_url || config.links.site)
+    .setFooter({ text: 'Atemingo Launcher Mobile · atemingo.github.io/AtemingoLauncher' });
+  if (version.android_notes) embed.setDescription(version.android_notes);
+  if (version.android_url) {
+    embed.addFields({ name: 'Download', value: `Android APK: [AtemingoLauncher-${version.android_version}-android.apk](${version.android_url})` });
+  }
+  return embed;
+}
+
+module.exports = { GOLD, fetchVersion, downloadRow, releaseEmbed, androidDownloadRow, androidReleaseEmbed, statusEmbed };
