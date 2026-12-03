@@ -6,15 +6,23 @@ const { t } = require('./i18n');
 const GOLD = 0xd4af37;
 
 async function fetchVersion(config) {
-  try {
-    const sep = config.links.version.includes('?') ? '&' : '?';
-    const res = await fetch(`${config.links.version}${sep}t=${Date.now()}`, { signal: AbortSignal.timeout(8000) });
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json && typeof json === 'object' ? json : null;
-  } catch {
-    return null;
+  const rawUrl = 'https://raw.githubusercontent.com/atemingo/AtemingoLauncher/main/updates/version.json';
+  const urls = [rawUrl, config.links.version].filter(Boolean);
+  for (const base of urls) {
+    try {
+      const sep = base.includes('?') ? '&' : '?';
+      const res = await fetch(`${base}${sep}t=${Date.now()}`, {
+        headers: { 'Cache-Control': 'no-cache' },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) continue;
+      const json = await res.json();
+      if (json && typeof json === 'object' && json.version) return json;
+    } catch {
+      // sonraki kaynaga gec
+    }
   }
+  return null;
 }
 
 function downloadRow(config, version) {

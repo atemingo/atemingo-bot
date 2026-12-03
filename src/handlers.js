@@ -9,7 +9,7 @@ const presence = require('./presence');
 const ticketauto = require('./ticketauto');
 const autorole = require('./autorole');
 
-const WATCH_INTERVAL = 5 * 60 * 1000;
+const WATCH_INTERVAL = 60 * 1000;
 
 function isStaff(member, config) {
   if (!member) return false;
