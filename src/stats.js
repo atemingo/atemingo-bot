@@ -4,8 +4,7 @@ const { matches } = require('./presence');
 
 const DAY = 24 * 60 * 60 * 1000;
 
-// Launcher sayısı Discord varlığından okunur: aktivitesi "ATEMINGO LAUNCHER"
-// olan üyeler şu an launcher'ı açık olanlardır. Sunucu sayacı kullanılmaz.
+// Discord varlığından aktif launcher sayısı (Rich Presence açık PC kullanıcıları).
 function launcherCounts(guild, config, store) {
   const cfg = config.launcherRole;
   let online = 0;
@@ -27,13 +26,40 @@ function launcherCounts(guild, config, store) {
   return { online, day, total };
 }
 
+// Sunucu canlı sayacı: PC + Mobil + Discord'da görünmeyen tüm aktif launcher kullanıcıları (/launcher/hello).
+async function fetchServerStats(config) {
+  const base = String(config?.stats?.serverUrl || config?.credits?.serverUrl || '').replace(/\/+$/, '');
+  if (!base) return null;
+  try {
+    const res = await fetch(`${base}/stats`, {
+      headers: { 'User-Agent': 'atemingo-bot' },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    if (!json || typeof json !== 'object') return null;
+    return {
+      online: Number(json.online) || 0,
+      day: Number(json.day) || 0,
+      total: Number(json.total) || 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function snapshot(config, guildCount, launcher) {
+  const remote = await fetchServerStats(config);
+  const discordOnline = launcher?.online ?? 0;
+  const discordDay = launcher?.day ?? 0;
+  const discordTotal = launcher?.total ?? 0;
+
   return {
     at: Date.now(),
     discord: guildCount ?? 0,
-    launcher: launcher?.online ?? 0,
-    launcherDay: launcher?.day ?? 0,
-    launcherTotal: launcher?.total ?? 0,
+    launcher: Math.max(remote?.online ?? 0, discordOnline),
+    launcherDay: Math.max(remote?.day ?? 0, discordDay),
+    launcherTotal: Math.max(remote?.total ?? 0, discordTotal),
   };
 }
 
@@ -52,4 +78,4 @@ function presenceText(data) {
   return `DISCORD: ${data.discord ?? 0} • LAUNCHER: ${data.launcher ?? 0}`;
 }
 
-module.exports = { snapshot, presenceText, launcherCounts, activeMembers };
+module.exports = { snapshot, presenceText, launcherCounts, activeMembers, fetchServerStats };

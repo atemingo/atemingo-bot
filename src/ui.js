@@ -20,6 +20,7 @@ function downloadRow(config, version) {
   const buttons = [
     new ButtonBuilder().setLabel('Windows').setStyle(ButtonStyle.Link).setURL(version?.url || config.links.windows),
     new ButtonBuilder().setLabel('Linux').setStyle(ButtonStyle.Link).setURL(version?.linux_url || config.links.linux),
+    new ButtonBuilder().setLabel('Android').setStyle(ButtonStyle.Link).setURL(version?.android_url || config.links.android || config.links.site),
     new ButtonBuilder().setLabel('Site').setStyle(ButtonStyle.Link).setURL(config.links.site),
     new ButtonBuilder().setLabel('Discord').setStyle(ButtonStyle.Link).setURL(config.links.discord),
   ];
@@ -37,6 +38,7 @@ function releaseEmbed(version, config, heading, lang = 'tr') {
   if (version.url) platforms.push(`Windows: [setup](${version.url})`);
   if (version.linux_url) platforms.push(`Linux: [AppImage](${version.linux_url})`);
   if (version.linux_deb) platforms.push(`Debian: [.deb](${version.linux_deb})`);
+  if (version.android_url) platforms.push(`Android: [.apk (v${version.android_version || 'mobile'})](${version.android_url})`);
   if (platforms.length) embed.addFields({ name: t(lang, 'surum.release'), value: platforms.join('\n') });
   return embed;
 }

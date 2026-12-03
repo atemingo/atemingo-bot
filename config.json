@@ -17,6 +17,7 @@
     "version": "https://atemingo.github.io/AtemingoLauncher/updates/version.json",
     "windows": "https://github.com/atemingo/AtemingoLauncher/releases/latest",
     "linux": "https://github.com/atemingo/AtemingoLauncher/releases/latest",
+    "android": "https://atemingo.github.io/AtemingoLauncher/#indir",
     "github": "https://github.com/atemingo/AtemingoLauncher",
     "discord": "https://discord.gg/jknhMGrrVG"
   },
