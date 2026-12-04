@@ -36,19 +36,23 @@ function downloadRow(config, version) {
   return new ActionRowBuilder().addComponents(...buttons);
 }
 
-function releaseEmbed(version, config, heading, lang = 'tr') {
+function releaseEmbed(version, config, heading, lang = 'en') {
+  const isEn = lang === 'en';
+  const notes = isEn
+    ? (version.notes_en || `Atemingo Launcher v${version.version} is now available for Windows & Linux with performance, stability, and quality-of-life improvements.`)
+    : (version.notes || version.notes_en || '');
   const embed = new EmbedBuilder()
     .setColor(GOLD)
     .setTitle(heading || t(lang, 'surum.title', { version: version.version }))
     .setURL(config.links.site)
     .setFooter({ text: 'atemingo.github.io/AtemingoLauncher' });
-  if (version.notes) embed.setDescription(version.notes);
+  if (notes) embed.setDescription(notes);
   const platforms = [];
-  if (version.url) platforms.push(`Windows: [setup](${version.url})`);
+  if (version.url) platforms.push(`Windows: [Setup (.exe)](${version.url})`);
   if (version.linux_url) platforms.push(`Linux: [AppImage](${version.linux_url})`);
-  if (version.linux_deb) platforms.push(`Debian: [.deb](${version.linux_deb})`);
+  if (version.linux_deb) platforms.push(`Debian/Ubuntu: [.deb](${version.linux_deb})`);
   if (version.android_url) platforms.push(`Android: [.apk (v${version.android_version || 'mobile'})](${version.android_url})`);
-  if (platforms.length) embed.addFields({ name: t(lang, 'surum.release'), value: platforms.join('\n') });
+  if (platforms.length) embed.addFields({ name: isEn ? 'Downloads' : t(lang, 'surum.release'), value: platforms.join('\n') });
   return embed;
 }
 
@@ -80,12 +84,15 @@ function androidDownloadRow(config, version) {
 }
 
 function androidReleaseEmbed(version, config) {
+  const notes =
+    version.android_notes_en ||
+    `Atemingo Launcher Android v${version.android_version} is live with smooth 90+ FPS (MobileGlues OpenGL 4.0), automatic daily streak, Modrinth Discover, and Friends Chat.`;
   const embed = new EmbedBuilder()
     .setColor(0x34d399)
     .setTitle(`Atemingo Launcher Android v${version.android_version}`)
     .setURL(version.android_url || config.links.site)
+    .setDescription(notes)
     .setFooter({ text: 'Atemingo Launcher Mobile · atemingo.github.io/AtemingoLauncher' });
-  if (version.android_notes) embed.setDescription(version.android_notes);
   if (version.android_url) {
     embed.addFields({ name: 'Download', value: `Android APK: [AtemingoLauncher-${version.android_version}-android.apk](${version.android_url})` });
   }
