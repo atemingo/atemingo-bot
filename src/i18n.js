@@ -37,7 +37,7 @@ const STRINGS = {
     'surum.new': 'Yeni sürüm: Atemingo Launcher v{version}',
     'surum.release': 'Sürüm',
     'surum.noData': 'Sürüm bilgisi alınamadı. Site: {site}',
-    'surum.announce': '@everyone yeni sürüm çıktı',
+    'surum.announce': '@here yeni sürüm çıktı',
 
     'durum.description': 'Canlı durum: aktif Discord üyeleri ve launcher kullanıcıları',
     'durum.title': 'Canlı durum',
@@ -54,7 +54,7 @@ const STRINGS = {
     'duyuru.title': 'Başlık',
     'duyuru.message': 'İçerik',
     'duyuru.channel': 'Hedef kanal',
-    'duyuru.mention': '@everyone etiketle',
+    'duyuru.mention': '@here etiketle',
     'duyuru.sent': 'Duyuru <#{channel}> kanalına gönderildi.',
     'duyuru.badChannel': 'Kanal yazmaya uygun değil.',
 
@@ -214,7 +214,7 @@ const STRINGS = {
     'surum.new': 'New release: Atemingo Launcher v{version}',
     'surum.release': 'Release',
     'surum.noData': 'Version info unavailable. Site: {site}',
-    'surum.announce': '@everyone new release is out',
+    'surum.announce': '@here new release is out',
 
     'durum.description': 'Live status: active Discord members and launcher users',
     'durum.title': 'Live status',
@@ -231,7 +231,7 @@ const STRINGS = {
     'duyuru.title': 'Title',
     'duyuru.message': 'Message',
     'duyuru.channel': 'Target channel',
-    'duyuru.mention': 'Mention @everyone',
+    'duyuru.mention': 'Mention @here',
     'duyuru.sent': 'Announcement sent to <#{channel}>.',
     'duyuru.badChannel': 'Channel cannot receive messages.',
 

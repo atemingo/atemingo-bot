@@ -36,8 +36,8 @@ const builder = addLangOption(
     .addBooleanOption((option) =>
       option
         .setName('mention')
-        .setDescription('Mention @everyone')
-        .setDescriptionLocalizations({ tr: '@everyone etiketle' })
+        .setDescription('Mention @here')
+        .setDescriptionLocalizations({ tr: '@here etiketle' })
         .setRequired(false),
     ),
 );
@@ -66,7 +66,7 @@ module.exports = {
       .setDescription(message)
       .setFooter({ text: `${interaction.user.username} · ${new Date().toLocaleString(lang === 'en' ? 'en-GB' : 'tr-TR')}` });
 
-    await channel.send({ content: mention ? '@everyone' : undefined, embeds: [embed] });
+    await channel.send({ content: mention ? '@here' : undefined, embeds: [embed] });
     await interaction.reply({
       content: t(lang, 'duyuru.sent', { channel: channel.id }),
       flags: MessageFlags.Ephemeral,
