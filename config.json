@@ -19,7 +19,7 @@
     "linux": "https://github.com/atemingo/AtemingoLauncher/releases/latest",
     "android": "https://atemingo.github.io/AtemingoLauncher/#indir",
     "github": "https://github.com/atemingo/AtemingoLauncher",
-    "discord": "https://discord.gg/jknhMGrrVG"
+    "discord": "https://discord.gg/eq74zWZfkz"
   },
   "servers": [
     {
@@ -85,7 +85,7 @@
     "enabled": true,
     "roleId": "1571274984062451894",
     "activityMatch": [
-      "ATEMINGO LAUNCHER"
+      "GHOST CLIENT"
     ],
     "expireDays": 7,
     "sweepMinutes": 10

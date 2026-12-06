@@ -7,8 +7,8 @@ const { t, addLangOption, resolveLang } = require('../i18n');
 const builder = addLangOption(
   new SlashCommandBuilder()
     .setName('site')
-    .setDescription('Atemingo links')
-    .setDescriptionLocalizations({ tr: 'Atemingo bağlantıları' }),
+    .setDescription('Ghost Client links')
+    .setDescriptionLocalizations({ tr: 'Ghost Client bağlantıları' }),
 );
 
 module.exports = {

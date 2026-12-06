@@ -110,7 +110,7 @@ async function punish(client, message, config, store, hit) {
   let applied;
   if (action.kind === 'timeout') {
     const ok = await member
-      .timeout(action.ms, `Atemingo koruma: ${hit.reason}/${hit.label}`)
+      .timeout(action.ms, `Ghost Client koruma: ${hit.reason}/${hit.label}`)
       .then(() => true)
       .catch(() => false);
     applied = ok
@@ -125,12 +125,12 @@ async function punish(client, message, config, store, hit) {
           `You were banned from **${message.guild.name}**.`,
           '',
           `Reason: ${hit.reason} (${hit.label})`,
-          'Ban appeals: https://discord.gg/jknhMGrrVG',
+          'Ban appeals: https://discord.gg/eq74zWZfkz',
         ].join('\n'),
       })
       .catch(() => {});
     const ok = await member
-      .ban({ reason: `Atemingo koruma: ${hit.reason}/${hit.label}`, deleteMessageSeconds: 3600 })
+      .ban({ reason: `Ghost Client koruma: ${hit.reason}/${hit.label}`, deleteMessageSeconds: 3600 })
       .then(() => true)
       .catch(() => false);
     applied = ok ? t(config.language, 'mod.ban') : t(config.language, 'mod.banFail');
@@ -219,7 +219,7 @@ function attachGuard(client, config, store) {
 
       const kick = inRaid ? raidCfg.raidAction !== 'ban' : raidCfg.youngAction !== 'ban';
       const why = inRaid ? 'raid' : 'young';
-      const reason = `Atemingo koruma: ${why} (${member.user.tag})`;
+      const reason = `Ghost Client koruma: ${why} (${member.user.tag})`;
       const whyText = why === 'raid' ? 'raid protection' : `account younger than ${minAge} days`;
 
       await member

@@ -58,7 +58,7 @@ function attach(client, config, store) {
       const welcomeDm = [
         `Welcome to **${member.guild.name}**, ${member.user.username}!`,
         '',
-        'Atemingo Launcher is free for Windows and Linux.',
+        'Ghost Client is free for Windows and Linux.',
         `Download: ${config.links.site}`,
         `Discord: ${config.links.discord}`,
         'Use `/download` for links and `/ip` for server addresses.',

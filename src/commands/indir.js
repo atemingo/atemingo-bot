@@ -7,8 +7,8 @@ const { t, addLangOption, resolveLang } = require('../i18n');
 const builder = addLangOption(
   new SlashCommandBuilder()
     .setName('download')
-    .setDescription('Atemingo Launcher download links')
-    .setDescriptionLocalizations({ tr: 'Atemingo Launcher indirme bağlantıları' }),
+    .setDescription('Ghost Client download links')
+    .setDescriptionLocalizations({ tr: 'Ghost Client indirme bağlantıları' }),
 );
 
 module.exports = {
@@ -19,7 +19,7 @@ module.exports = {
     const version = await fetchVersion(config);
     const embed = new EmbedBuilder()
       .setColor(GOLD)
-      .setTitle(version ? `Atemingo Launcher v${version.version}` : 'Atemingo Launcher')
+      .setTitle(version ? `Ghost Client v${version.version}` : 'Ghost Client')
       .setURL(config.links.site)
       .setDescription(t(lang, 'indir.desc'))
       .setThumbnail(`${config.links.site}/icon.png`)

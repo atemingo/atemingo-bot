@@ -39,13 +39,13 @@ function downloadRow(config, version) {
 function releaseEmbed(version, config, heading, lang = 'en') {
   const isEn = lang === 'en';
   const notes = isEn
-    ? (version.notes_en || `Atemingo Launcher v${version.version} is now available for Windows & Linux with performance, stability, and quality-of-life improvements.`)
+    ? (version.notes_en || `Ghost Client v${version.version} is now available for Windows & Linux with performance, stability, and quality-of-life improvements.`)
     : (version.notes || version.notes_en || '');
   const embed = new EmbedBuilder()
     .setColor(GOLD)
     .setTitle(heading || t(lang, 'surum.title', { version: version.version }))
     .setURL(config.links.site)
-    .setFooter({ text: 'atemingo.github.io/AtemingoLauncher' });
+    .setFooter({ text: 'atemingo.github.io/Ghost Client' });
   if (notes) embed.setDescription(notes);
   const platforms = [];
   if (version.url) platforms.push(`Windows: [Setup (.exe)](${version.url})`);
@@ -86,15 +86,15 @@ function androidDownloadRow(config, version) {
 function androidReleaseEmbed(version, config) {
   const notes =
     version.android_notes_en ||
-    `Atemingo Launcher Android v${version.android_version} is live with smooth 90+ FPS (MobileGlues OpenGL 4.0), automatic daily streak, Modrinth Discover, and Friends Chat.`;
+    `Ghost Client Android v${version.android_version} is live with smooth 90+ FPS (MobileGlues OpenGL 4.0), automatic daily streak, Modrinth Discover, and Friends Chat.`;
   const embed = new EmbedBuilder()
     .setColor(0x34d399)
-    .setTitle(`Atemingo Launcher Android v${version.android_version}`)
+    .setTitle(`Ghost Client Android v${version.android_version}`)
     .setURL(version.android_url || config.links.site)
     .setDescription(notes)
-    .setFooter({ text: 'Atemingo Launcher Mobile · atemingo.github.io/AtemingoLauncher' });
+    .setFooter({ text: 'Ghost Client Mobile · atemingo.github.io/Ghost Client' });
   if (version.android_url) {
-    embed.addFields({ name: 'Download', value: `Android APK: [AtemingoLauncher-${version.android_version}-android.apk](${version.android_url})` });
+    embed.addFields({ name: 'Download', value: `Android APK: [Ghost Client-${version.android_version}-android.apk](${version.android_url})` });
   }
   return embed;
 }

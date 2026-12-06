@@ -13,7 +13,7 @@ function normalizeText(value) {
 }
 
 function matches(presence, cfg) {
-  const terms = (cfg.activityMatch || ['ATEMINGO LAUNCHER']).map(normalizeText);
+  const terms = (cfg.activityMatch || ['GHOST CLIENT']).map(normalizeText);
   for (const activity of presence?.activities || []) {
     const parts = [activity.name, activity.state, activity.details]
       .filter(Boolean)
@@ -42,7 +42,7 @@ async function grant(client, config, store, member) {
   const record = (users[member.id] = users[member.id] || {});
   record.launcherAt = Date.now();
   if (!member.roles.cache.has(role.id)) {
-    const ok = await member.roles.add(role, 'Atemingo Launcher tespit edildi').then(() => true).catch(() => false);
+    const ok = await member.roles.add(role, 'Ghost Client tespit edildi').then(() => true).catch(() => false);
     store.save();
     await logLine(client, config, 'Launcher rolü verildi', [
       { name: 'Kullanıcı', value: `${member.user.tag} (<@${member.id}>)` },
@@ -77,7 +77,7 @@ async function sweep(client, config, store) {
       continue;
     }
     if (now - record.launcherAt < expireMs) continue;
-    const ok = await member.roles.remove(role, 'Atemingo Launcher 7 gündür açılmadı').then(() => true).catch(() => false);
+    const ok = await member.roles.remove(role, 'Ghost Client 7 gündür açılmadı').then(() => true).catch(() => false);
     record.launcherAt = 0;
     changed = true;
     await logLine(client, config, 'Launcher rolü alındı', [

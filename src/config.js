@@ -17,7 +17,7 @@ const DEFAULTS = {
     windows: 'https://github.com/atemingo/AtemingoLauncher/releases/latest',
     linux: 'https://github.com/atemingo/AtemingoLauncher/releases/latest',
     github: 'https://github.com/atemingo/AtemingoLauncher',
-    discord: 'https://discord.gg/jknhMGrrVG',
+    discord: 'https://discord.gg/eq74zWZfkz',
   },
   servers: [],
   stats: {
@@ -54,7 +54,7 @@ const DEFAULTS = {
   launcherRole: {
     enabled: true,
     roleId: '1571274984062451894',
-    activityMatch: ['ATEMINGO LAUNCHER'],
+    activityMatch: ['GHOST CLIENT'],
     expireDays: 7,
     sweepMinutes: 10,
   },
