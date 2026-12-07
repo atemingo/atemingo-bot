@@ -94,7 +94,7 @@ function androidReleaseEmbed(version, config) {
     .setDescription(notes)
     .setFooter({ text: 'Ghost Client Mobile · ghostclient.vercel.app' });
   if (version.android_url) {
-    embed.addFields({ name: 'Download', value: `Android APK: [Ghost Client-${version.android_version}-android.apk](${version.android_url})` });
+    embed.addFields({ name: 'Download', value: `Android APK: [GhostClient-v${version.android_version}.apk](${version.android_url})` });
   }
   return embed;
 }

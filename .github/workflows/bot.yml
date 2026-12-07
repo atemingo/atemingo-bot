@@ -1,6 +1,8 @@
 name: atemingo-bot
 
 on:
+  push:
+    branches: [main]
   schedule:
     # Her saat başı: iş 6 saatte bir zaman aşımına uğrar, saatlik tetik
     # yeni koşuyu hemen başlatıp eskisini iptal eder — boşluk kalmaz.
