@@ -6,7 +6,7 @@ const { t } = require('./i18n');
 const GOLD = 0xd4af37;
 
 async function fetchVersion(config) {
-  const rawUrl = 'https://raw.githubusercontent.com/atemingo/AtemingoLauncher/main/updates/version.json';
+  const rawUrl = 'https://gitlab.com/ghostclient/ghostclient/-/raw/main/updates/version.json';
   const urls = [rawUrl, config.links.version].filter(Boolean);
   for (const base of urls) {
     try {
@@ -45,7 +45,7 @@ function releaseEmbed(version, config, heading, lang = 'en') {
     .setColor(GOLD)
     .setTitle(heading || t(lang, 'surum.title', { version: version.version }))
     .setURL(config.links.site)
-    .setFooter({ text: 'atemingo.github.io/Ghost Client' });
+    .setFooter({ text: 'ghostclient.vercel.app' });
   if (notes) embed.setDescription(notes);
   const platforms = [];
   if (version.url) platforms.push(`Windows: [Setup (.exe)](${version.url})`);
@@ -92,7 +92,7 @@ function androidReleaseEmbed(version, config) {
     .setTitle(`Ghost Client Android v${version.android_version}`)
     .setURL(version.android_url || config.links.site)
     .setDescription(notes)
-    .setFooter({ text: 'Ghost Client Mobile · atemingo.github.io/Ghost Client' });
+    .setFooter({ text: 'Ghost Client Mobile · ghostclient.vercel.app' });
   if (version.android_url) {
     embed.addFields({ name: 'Download', value: `Android APK: [Ghost Client-${version.android_version}-android.apk](${version.android_url})` });
   }
