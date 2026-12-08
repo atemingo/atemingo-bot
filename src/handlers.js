@@ -102,68 +102,38 @@ function startWatcher(client, config, store) {
       const version = await fetchVersion(config);
       if (!version) return;
       const meta = store.meta();
-      const targets = [
-        { kind: 'update', channelId: config.channels?.update },
-        { kind: 'version', channelId: config.channels?.version },
-      ].filter((target) => target.channelId);
+      const updateChannelId = config.channels?.update;
+      const pcChanged = Boolean(version.version && meta.version !== version.version);
+      const androidChanged = Boolean(version.android_version && meta.androidVersion !== version.android_version);
 
-      // 1) PC sürüm duyurusu
-      if (version.version && meta.version !== version.version) {
-        const firstRun = !meta.version;
+      // PC ve Android (Mobil) sürüm duyurusunu yalnızca update kanalına, tek seferde birlikte at
+      if (pcChanged || androidChanged) {
+        const firstRun = !meta.version && !meta.androidVersion;
         let posted = true;
-        if (!firstRun && targets.length) {
+        if (!firstRun && updateChannelId) {
           const lang = 'en';
+          const embeds = [
+            releaseEmbed(version, config, t(lang, 'surum.new', { version: version.version }), lang),
+          ];
+          if (version.android_version) {
+            embeds.push(androidReleaseEmbed(version, config));
+          }
           const updatePayload = {
             content: t(lang, 'surum.announce'),
-            embeds: [releaseEmbed(version, config, t(lang, 'surum.new', { version: version.version }), lang)],
+            embeds,
             components: [downloadRow(config, version)],
           };
-          for (const target of targets) {
-            const channel = await client.channels.fetch(target.channelId).catch(() => null);
-            if (!channel?.isTextBased()) {
-              console.error(`[watcher] ${target.kind} kanali bulunamadi: ${target.channelId}`);
-              posted = false;
-              continue;
-            }
-            if (target.kind === 'version') {
-              if (!(await post(channel, { content: `New Version! ${version.version} @here` }, 'version'))) posted = false;
-            } else if (!(await post(channel, updatePayload, 'update'))) {
-              posted = false;
-            }
+          const channel = await client.channels.fetch(updateChannelId).catch(() => null);
+          if (!channel?.isTextBased()) {
+            console.error(`[watcher] update kanali bulunamadi: ${updateChannelId}`);
+            posted = false;
+          } else if (!(await post(channel, updatePayload, 'update'))) {
+            posted = false;
           }
         }
         if (posted) {
-          meta.version = version.version;
-          meta.checkedAt = Date.now();
-          store.save();
-        }
-      }
-
-      // 2) Android (Mobil) sürüm duyurusu
-      if (version.android_version && meta.androidVersion !== version.android_version) {
-        const firstAndroidRun = !meta.androidVersion;
-        let postedAndroid = true;
-        if (!firstAndroidRun && targets.length) {
-          const androidPayload = {
-            content: '@here New Android Mobile update is live!',
-            embeds: [androidReleaseEmbed(version, config)],
-            components: [androidDownloadRow(config, version)],
-          };
-          for (const target of targets) {
-            const channel = await client.channels.fetch(target.channelId).catch(() => null);
-            if (!channel?.isTextBased()) {
-              postedAndroid = false;
-              continue;
-            }
-            if (target.kind === 'version') {
-              if (!(await post(channel, { content: `New Android Version! v${version.android_version} @here` }, 'android-version'))) postedAndroid = false;
-            } else if (!(await post(channel, androidPayload, 'android-update'))) {
-              postedAndroid = false;
-            }
-          }
-        }
-        if (postedAndroid) {
-          meta.androidVersion = version.android_version;
+          if (version.version) meta.version = version.version;
+          if (version.android_version) meta.androidVersion = version.android_version;
           meta.checkedAt = Date.now();
           store.save();
         }

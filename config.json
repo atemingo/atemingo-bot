@@ -9,13 +9,13 @@
   },
   "channels": {
     "update": "1566123711046877365",
-    "version": "1571280361005260900",
+    "version": "",
     "hosgeldin": ""
   },
   "links": {
     "site": "https://ghostclient.vercel.app",
     "version": "https://gitlab.com/ghostclient/ghostclient/-/raw/main/updates/version.json",
-    "windows": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.0.0/GhostClient-setup.exe",
+    "windows": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.0.2/GhostClient-setup.exe",
     "linux": "https://gitlab.com/ghostclient/ghostclient",
     "android": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.0.0/GhostClient-v1.0.0.apk",
     "github": "https://gitlab.com/ghostclient/ghostclient",
