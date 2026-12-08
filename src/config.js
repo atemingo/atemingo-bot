@@ -62,6 +62,11 @@ const DEFAULTS = {
   ticketAuto: {
     enabled: true,
   },
+  faqAuto: {
+    enabled: true,
+    cooldownSeconds: 15,
+    maxMessageLength: 350,
+  },
 };
 
 function merge(base, extra) {

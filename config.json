@@ -15,9 +15,9 @@
   "links": {
     "site": "https://ghostclient.vercel.app",
     "version": "https://gitlab.com/ghostclient/ghostclient/-/raw/main/updates/version.json",
-    "windows": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.0.2/GhostClient-setup.exe",
+    "windows": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.0.3/GhostClient-setup.exe",
     "linux": "https://gitlab.com/ghostclient/ghostclient",
-    "android": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.0.0/GhostClient-v1.0.0.apk",
+    "android": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.0.3/GhostClient-v1.0.3.apk",
     "github": "https://gitlab.com/ghostclient/ghostclient",
     "discord": "https://discord.gg/eq74zWZfkz"
   },
@@ -50,19 +50,7 @@
     ],
     "resetAfterDays": 30,
     "exemptRoleIds": [],
-    "keywords": [
-      "rat",
-      "trojan",
-      "virus",
-      "malware",
-      "keylogger",
-      "stealer",
-      "grabber",
-      "token grabber",
-      "token logger",
-      "backdoor",
-      "ransomware"
-    ]
+    "keywords": []
   },
   "guard": {
     "enabled": true,
@@ -93,5 +81,10 @@
   },
   "ticketAuto": {
     "enabled": true
+  },
+  "faqAuto": {
+    "enabled": true,
+    "cooldownSeconds": 15,
+    "maxMessageLength": 350
   }
 }
