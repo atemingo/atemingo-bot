@@ -1,7 +1,7 @@
 'use strict';
 
 const { Events, MessageFlags, EmbedBuilder, ActivityType } = require('discord.js');
-const { GOLD, fetchVersion, releaseEmbed, downloadRow, androidReleaseEmbed, androidDownloadRow, statusEmbed } = require('./ui');
+const { GOLD, fetchVersion, buildReleasePayload, statusEmbed } = require('./ui');
 const { t, resolveLang } = require('./i18n');
 const stats = require('./stats');
 const moderation = require('./moderation');
@@ -108,23 +108,38 @@ function startWatcher(client, config, store) {
       const pcChanged = Boolean(version.version && meta.version !== version.version);
       const androidChanged = Boolean(version.android_version && meta.androidVersion !== version.android_version);
 
-      // PC ve Android (Mobil) sürüm duyurusunu yalnızca update kanalına, tek seferde birlikte at
+      // Tek seferlik temizlik: kanalda daha önce @here ile atılmış son sürüm mesajı varsa @here yazısını silip yeni tasarıma yükselt
+      if (updateChannelId && version.version && meta.styledCardVersion !== version.version && !pcChanged && !androidChanged) {
+        const channel = await client.channels.fetch(updateChannelId).catch(() => null);
+        if (channel?.isTextBased() && channel.messages?.fetch) {
+          const recent = await channel.messages.fetch({ limit: 6 }).catch(() => null);
+          const mine = recent?.find(
+            (m) =>
+              m.author?.id === client.user?.id &&
+              (String(m.content || '').includes('@here') ||
+                m.embeds?.some((e) => String(e.title || '').includes(version.version))),
+          );
+          if (mine) {
+            const upgraded = buildReleasePayload(version, config, { bilingual: true });
+            const ok = await mine.edit({ content: null, ...upgraded }).then(() => true).catch((err) => {
+              console.error('[watcher] mevcut mesaj yenilenemedi:', err.message);
+              return false;
+            });
+            if (ok) {
+              console.log(`[watcher] v${version.version} duyuru mesaji @here olmadan yeni tasarima guncellendi`);
+            }
+          }
+          meta.styledCardVersion = version.version;
+          store.save();
+        }
+      }
+
+      // PC ve Android (Mobil) sürüm duyurusunu yalnızca update kanalına, @here olmadan tek bir şık kart olarak at
       if (pcChanged || androidChanged) {
         const firstRun = !meta.version && !meta.androidVersion;
         let posted = true;
         if (!firstRun && updateChannelId) {
-          const lang = 'en';
-          const embeds = [
-            releaseEmbed(version, config, t(lang, 'surum.new', { version: version.version }), lang),
-          ];
-          if (version.android_version) {
-            embeds.push(androidReleaseEmbed(version, config));
-          }
-          const updatePayload = {
-            content: t(lang, 'surum.announce'),
-            embeds,
-            components: [downloadRow(config, version)],
-          };
+          const updatePayload = buildReleasePayload(version, config, { bilingual: true });
           const channel = await client.channels.fetch(updateChannelId).catch(() => null);
           if (!channel?.isTextBased()) {
             console.error(`[watcher] update kanali bulunamadi: ${updateChannelId}`);
@@ -136,6 +151,7 @@ function startWatcher(client, config, store) {
         if (posted) {
           if (version.version) meta.version = version.version;
           if (version.android_version) meta.androidVersion = version.android_version;
+          meta.styledCardVersion = version.version || meta.styledCardVersion;
           meta.checkedAt = Date.now();
           store.save();
         }

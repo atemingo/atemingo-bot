@@ -37,7 +37,7 @@ const STRINGS = {
     'surum.new': 'Yeni sürüm: Ghost Client v{version}',
     'surum.release': 'Sürüm',
     'surum.noData': 'Sürüm bilgisi alınamadı. Site: {site}',
-    'surum.announce': '@here yeni sürüm çıktı',
+    'surum.announce': 'Yeni sürüm yayınlandı',
 
     'durum.description': 'Canlı durum: aktif Discord üyeleri ve launcher kullanıcıları',
     'durum.title': 'Canlı durum',
@@ -214,7 +214,7 @@ const STRINGS = {
     'surum.new': 'New release: Ghost Client v{version}',
     'surum.release': 'Release',
     'surum.noData': 'Version info unavailable. Site: {site}',
-    'surum.announce': '@here new release is out',
+    'surum.announce': 'New release is live',
 
     'durum.description': 'Live status: active Discord members and launcher users',
     'durum.title': 'Live status',

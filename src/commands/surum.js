@@ -1,7 +1,7 @@
 'use strict';
 
 const { SlashCommandBuilder } = require('discord.js');
-const { fetchVersion, releaseEmbed, downloadRow } = require('../ui');
+const { fetchVersion, buildReleasePayload } = require('../ui');
 const { t, addLangOption, resolveLang } = require('../i18n');
 
 const builder = addLangOption(
@@ -21,9 +21,6 @@ module.exports = {
       await interaction.editReply({ content: t(lang, 'surum.noData', { site: config.links.site }) });
       return;
     }
-    await interaction.editReply({
-      embeds: [releaseEmbed(version, config, null, lang)],
-      components: [downloadRow(config, version)],
-    });
+    await interaction.editReply(buildReleasePayload(version, config, { lang, bilingual: false }));
   },
 };
