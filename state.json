@@ -1,8 +1,8 @@
 {
   "codes": {},
   "meta": {
-    "version": "1.1.5",
-    "checkedAt": 1797345307409,
+    "version": "1.1.6",
+    "checkedAt": 1797346387697,
     "users": {
       "1503862959074709518": {
         "mod": {
@@ -106,6 +106,6 @@
         "grantedAt": 1795703833596
       }
     ],
-    "androidVersion": "1.1.5"
+    "androidVersion": "1.1.6"
   }
 }
