@@ -14,11 +14,11 @@
   },
   "links": {
     "site": "https://ghostclient.vercel.app",
-    "version": "https://gitlab.com/ghostclient/ghostclient/-/raw/main/updates/version.json",
-    "windows": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.0.3/GhostClient-setup.exe",
-    "linux": "https://gitlab.com/ghostclient/ghostclient",
-    "android": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.0.3/GhostClient-v1.0.3.apk",
-    "github": "https://gitlab.com/ghostclient/ghostclient",
+    "version": "https://ghostclient.vercel.app/updates/version.json",
+    "windows": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.1.5/GhostClient-setup.exe",
+    "linux": "https://ghostclient.vercel.app",
+    "android": "https://gitlab.com/api/v4/projects/ghostclient%2Fghostclient/packages/generic/ghostclient/1.1.5/GhostClient-v1.1.5.apk",
+    "github": "https://ghostclient.vercel.app",
     "discord": "https://discord.gg/eq74zWZfkz"
   },
   "servers": [

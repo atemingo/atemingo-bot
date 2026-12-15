@@ -8,11 +8,27 @@ const FILE = path.join(DIR, 'state.json');
 
 const REMOTE = {
   repo: process.env.GH_STATE_REPO || '',
-  token: process.env.GH_STATE_TOKEN || '',
+  token: process.env.GH_STATE_TOKEN || process.env.GH_FALLBACK_TOKEN || '',
+  fallbackToken: process.env.GH_FALLBACK_TOKEN || '',
   branch: process.env.GH_STATE_BRANCH || '',
   file: process.env.GH_STATE_FILE || 'state.json',
 };
 const remote = Boolean(REMOTE.repo && REMOTE.token);
+
+async function ghFetch(url, options = {}) {
+  const mkHeaders = (tok) => ({
+    ...(options.headers || {}),
+    Authorization: `Bearer ${tok}`,
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'atemingo-bot',
+  });
+  let res = await fetch(url, { ...options, headers: mkHeaders(REMOTE.token) });
+  if ((res.status === 401 || res.status === 403) && REMOTE.fallbackToken && REMOTE.fallbackToken !== REMOTE.token) {
+    REMOTE.token = REMOTE.fallbackToken;
+    res = await fetch(url, { ...options, headers: mkHeaders(REMOTE.token) });
+  }
+  return res;
+}
 
 let db = { codes: {}, meta: {} };
 let sha = null;
@@ -45,13 +61,10 @@ async function flush() {
     };
     if (REMOTE.branch) body.branch = REMOTE.branch;
     if (sha) body.sha = sha;
-    const res = await fetch(`https://api.github.com/repos/${REMOTE.repo}/contents/${REMOTE.file}`, {
+    const res = await ghFetch(`https://api.github.com/repos/${REMOTE.repo}/contents/${REMOTE.file}`, {
       method: 'PUT',
       headers: {
-        Authorization: `Bearer ${REMOTE.token}`,
-        Accept: 'application/vnd.github+json',
         'Content-Type': 'application/json',
-        'User-Agent': 'atemingo-bot',
       },
       body: JSON.stringify(body),
     });
@@ -76,13 +89,7 @@ async function load() {
   const ref = REMOTE.branch ? `?ref=${REMOTE.branch}` : '';
   const url = `https://api.github.com/repos/${REMOTE.repo}/contents/${REMOTE.file}${ref}`;
   try {
-    const res = await fetch(url, {
-      headers: {
-        Authorization: `Bearer ${REMOTE.token}`,
-        Accept: 'application/vnd.github+json',
-        'User-Agent': 'atemingo-bot',
-      },
-    });
+    const res = await ghFetch(url);
     if (res.status === 404) {
       db = { codes: {}, meta: {} };
       return;

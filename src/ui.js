@@ -6,8 +6,9 @@ const { t } = require('./i18n');
 const GOLD = 0xd4af37;
 
 async function fetchVersion(config) {
+  const siteUrl = 'https://ghostclient.vercel.app/updates/version.json';
   const rawUrl = 'https://gitlab.com/ghostclient/ghostclient/-/raw/main/updates/version.json';
-  const urls = [rawUrl, config.links.version].filter(Boolean);
+  const urls = [...new Set([config.links.version, siteUrl, rawUrl].filter(Boolean))];
   for (const base of urls) {
     try {
       const sep = base.includes('?') ? '&' : '?';

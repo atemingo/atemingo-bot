@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   schedule:
-    # Her saat başı: iş 6 saatte bir zaman aşımına uğrar, saatlik tetik
-    # yeni koşuyu hemen başlatıp eskisini iptal eder — boşluk kalmaz.
     - cron: '0 * * * *'
   workflow_dispatch:
 
@@ -16,9 +14,10 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 355
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,11 +26,21 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - name: bot
+        timeout-minutes: 335
+        continue-on-error: true
         env:
           BOT_TOKENS: ${{ secrets.BOT_TOKENS }}
           GH_STATE_REPO: ${{ github.repository }}
           GH_STATE_TOKEN: ${{ secrets.STATE_TOKEN }}
+          GH_FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_STATE_BRANCH: state
           GH_STATE_FILE: state.json
           CREDITS_KEY: ${{ secrets.CREDITS_KEY }}
         run: node src/index.js
+      - name: zincirleme yeniden baslat
+        if: always() && !cancelled()
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run bot.yml --ref main || true
